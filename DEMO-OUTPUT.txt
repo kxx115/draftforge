@@ -1,0 +1,4 @@
+DraftForge LoL scouting (synthetic sample data)
+Blue: ['Aatrox', 'Sejuani', 'Ahri', 'Jinx', 'Thresh']
+Red: ['Renekton', 'Vi', 'Orianna', 'Ashe', 'Lulu']
+{'errors': [], 'score': 7, 'reasons': ['Aatrox vs Renekton: -1', 'Sejuani vs Vi: +1', 'Ahri vs Orianna: +2', 'Jinx vs Ashe: +1', 'balanced AP/AD +2', 'engage+scaling combo +2'], 'recommendations': []}
