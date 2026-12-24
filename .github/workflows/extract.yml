@@ -1,0 +1,37 @@
+name: Extract project archive
+on:
+  push:
+    branches: [main]
+    paths: ['draftforge.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract archive into repository root
+        run: |
+          set -e
+          mkdir -p /tmp/extract
+          unzip -o draftforge.zip -d /tmp/extract
+          rm -rf /tmp/extract/.git /tmp/extract/__MACOSX
+          count=$(find /tmp/extract -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$count" = "1" ]; then
+            only=$(find /tmp/extract -mindepth 1 -maxdepth 1)
+            if [ -d "$only" ]; then
+              rm -rf "$only/.git" "$only/__MACOSX"
+              cp -a "$only/." ./
+            else
+              cp -a /tmp/extract/. ./
+            fi
+          else
+            cp -a /tmp/extract/. ./
+          fi
+          rm -f draftforge.zip .github/workflows/extract.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract DraftForge project" || exit 0
+          git push
